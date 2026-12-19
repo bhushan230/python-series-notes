@@ -56,66 +56,6 @@ function SectionHeading({ num, label, title }) {
   );
 }
 
-/* ================= Password gate (teacher only) ================= */
-
-function PasswordGate({ children }) {
-  const [unlocked, setUnlocked] = useState(() => {
-    try { return sessionStorage.getItem("psn_unlocked") === "1"; } catch { return false; }
-  });
-  const [pw, setPw] = useState("");
-  const [error, setError] = useState("");
-  const demoPassword = (import.meta.env.VITE_SITE_PASSWORD || "teacher123").trim();
-  const isDemo = !import.meta.env.VITE_SITE_PASSWORD;
-
-  if (unlocked) return children;
-
-  function submit(e) {
-    e.preventDefault();
-    if (pw.trim() === demoPassword) {
-      try { sessionStorage.setItem("psn_unlocked", "1"); } catch { /* ignore */ }
-      setUnlocked(true);
-    } else {
-      setError("Galat password — dobara try karo.");
-    }
-  }
-
-  return (
-    <div className="relative grid min-h-screen place-items-center px-4">
-      <AuroraBackground />
-      <form onSubmit={submit} className="glass-card animate-fade-up w-full max-w-md rounded-[2rem] p-8 text-center">
-        <span className="animate-pulse-ring mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-purple-700 via-fuchsia-600 to-pink-500 text-white shadow-2xl shadow-fuchsia-500/50">
-          <Lock className="h-8 w-8" />
-        </span>
-        <h1 className="font-display mt-5 text-2xl font-bold tracking-tight text-white">
-          Python Series <span className="text-gradient">Notes</span>
-        </h1>
-        <p className="mt-2 text-sm leading-relaxed text-purple-200/80">
-          Ye website sirf teacher ke liye hai — roz 8:30 PM live session wali notes.
-          <br />Password daalo aur andar aao.
-        </p>
-        <input
-          type="password"
-          value={pw}
-          onChange={(e) => setPw(e.target.value)}
-          placeholder="Password"
-          autoFocus
-          className="mt-5 w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-3.5 text-white outline-none placeholder:text-purple-300/70 focus:border-fuchsia-300 focus:ring-4 focus:ring-fuchsia-400/30"
-          aria-label="Password"
-        />
-        {error && <p className="mt-3 rounded-xl bg-rose-500/15 px-3.5 py-2.5 text-sm font-semibold text-rose-200 ring-1 ring-rose-400/40">{error}</p>}
-        <button type="submit" className="btn-ai mt-4 w-full rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-500 to-pink-500 py-3.5 font-black text-white transition hover:brightness-110">
-          Andar Aao →
-        </button>
-        {isDemo && (
-          <p className="mt-4 text-xs leading-relaxed text-purple-300/60">
-            Demo password: <code className="font-mono font-bold text-fuchsia-200">teacher123</code> · Vercel par real protection <code className="font-mono">ADMIN_PASSWORD</code> env se milegi (README dekho).
-          </p>
-        )}
-      </form>
-    </div>
-  );
-}
-
 /* ================= Day notes article ================= */
 
 function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
@@ -353,11 +293,7 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
 /* ================= App ================= */
 
 export default function App() {
-  return (
-    <PasswordGate>
-      <TeacherApp />
-    </PasswordGate>
-  );
+  return <TeacherApp />;
 }
 
 function TeacherApp() {

@@ -27,27 +27,32 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-Local demo password: **`teacher123`** (change with `VITE_SITE_PASSWORD` in `.env.local` — demo only, see Security).
+No password — the site opens directly.
 
-## Deploy on Vercel with password protection (only for you)
+## Deploy on GitHub (no password — direct open)
 
-This project includes **real server-side password protection** for Vercel:
+The site has **no password gate** — it opens directly. It is a personal site, so only share the link with yourself.
 
-- `middleware.js` (Edge Middleware) checks a signed HttpOnly cookie on every request and redirects unauthenticated visitors to `/login.html`.
-- `api/login.js` (Serverless Function) verifies the password **server-side** against the `ADMIN_PASSWORD` environment variable and sets the cookie. The password never ships in the frontend bundle.
+**Live site:** https://bhushan230.github.io/python-series-notes/ (GitHub Pages, served from the `gh-pages` branch)
 
-**Steps:**
+Already deployed. To redeploy after editing notes/code:
 
-1. Push this folder to GitHub (any private repo works), then in [vercel.com](https://vercel.com): **Add New → Project → Import** the repo. Framework auto-detects as Vite.
-2. Before the first deploy (or right after), go to **Project → Settings → Environment Variables** and add:
-   - `ADMIN_PASSWORD` — your real password (keep it secret)
-   - `AUTH_SECRET` — a long random string (e.g. generated with `openssl rand -hex 32`)
-3. **Deploy.** Open the Vercel URL — you'll land on the teacher login page; enter the password and you're in (cookie lasts 30 days).
-4. Share the URL with nobody else; students don't need it.
+```bash
+# 1) push source changes
+git add -A && git commit -m "Update notes" && git push origin main
 
-> Without those two env vars the middleware passes through and only the in-app demo gate applies — set them before sharing the link with anyone.
+# 2) rebuild + push the built site to gh-pages
+npm run build
+rm -rf /tmp/opencode/pnotes-pages
+git clone https://github.com/bhushan230/python-series-notes.git /tmp/opencode/pnotes-pages
+cd /tmp/opencode/pnotes-pages
+git checkout gh-pages
+rm -rf assets index.html favicon.svg .nojekyll
+cp -r ~/python-series-notes/dist/* . && touch .nojekyll
+git add -A && git commit -m "Redeploy site" && git push origin gh-pages
+```
 
-Also works on any static host without the env vars (in-app demo gate only), but Vercel is the recommended password-protected deployment.
+(Ajust the clone path to your machine.) Vercel/Netlify also work by importing the repo (Vite, output `dist`), but GitHub Pages is the live deployment.
 
 ## Editing notes
 
@@ -60,4 +65,4 @@ Each note object: `id, day, title, tagline, minutes, meaning[] (Hinglish paragra
 
 ## Tech
 
-React + Vite + Tailwind CSS (v4) + lucide icons · Vercel Edge Middleware + Serverless login API (password protection) · No backend/database needed.
+React + Vite + Tailwind CSS (v4) + lucide icons · No backend/database needed.

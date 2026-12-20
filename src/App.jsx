@@ -108,8 +108,8 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
   }
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_215px]">
-      <article key={note.id} className="glass-card animate-fade-up min-w-0 rounded-[2rem] p-5 sm:p-8" style={{ fontSize: `${readSize}px` }}>
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,1fr)_215px]">
+      <article key={note.id} className="glass-card animate-fade-up min-w-0 max-w-full rounded-[2rem] p-5 [overflow-wrap:anywhere] sm:p-8" style={{ fontSize: `${readSize}px` }}>
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-black uppercase tracking-widest text-purple-300/70">
           <span>Python Series Notes</span>
           <span aria-hidden="true">/</span>
@@ -563,7 +563,7 @@ function TeacherApp() {
             </div>
           )
         ) : (
-          <div className="grid gap-6 lg:grid-cols-[290px_minmax(0,1fr)] print:block">
+          <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[290px_minmax(0,1fr)] print:block">
             <aside className="glass-card sticky top-24 hidden h-fit max-h-[calc(100vh-120px)] overflow-y-auto rounded-3xl p-4 lg:block print:hidden" aria-label="Days and topics">
               <p className="px-2 pb-2 text-[11px] font-black uppercase tracking-widest text-purple-300/70">Saare Topics ({NOTES.length})</p>
               <div className="space-y-1">
@@ -582,8 +582,8 @@ function TeacherApp() {
             </aside>
 
             {/* Mobile topic chips */}
-            <div className="lg:hidden print:hidden">
-              <div className="flex gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="min-w-0 lg:hidden print:hidden">
+              <div className="flex min-w-0 max-w-full gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {filtered.map((n) => {
                   const active = n.id === activeId;
                   return (

@@ -1,7 +1,10 @@
 import { DAY12_NOTES } from "./day12.js";
 import { DAY37_NOTES } from "./day37.js";
+import { CONCEPTS } from "./concepts.js";
 
-export const NOTES = [...DAY12_NOTES, ...DAY37_NOTES].sort((a, b) => a.day - b.day);
+export const NOTES = [...DAY12_NOTES, ...DAY37_NOTES]
+  .sort((a, b) => a.day - b.day)
+  .map((n) => ({ ...n, concepts: n.concepts || CONCEPTS[n.id] || [] }));
 
 export const DAY_META = [
   { day: 1, title: "Python Basics", desc: "Installation, variables, data types, operators, conditions, loops, lists & dictionaries" },

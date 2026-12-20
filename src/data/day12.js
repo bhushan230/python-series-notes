@@ -1,8 +1,10 @@
+import { COMMENTS_NOTE } from "./commentsNote.js";
+
 // Day 1 & Day 2 notes — full Hinglish, teacher live-session style.
 // Har topic: Matlab, Syntax, Code + Output, Real-life example, Common mistakes,
 // Students se poochhne wale 3 sawal (jawab ke saath), Interview tip.
 
-export const DAY12_NOTES = [
+const DAY12_BASE = [
   // ================= DAY 1 =================
   {
     id: "basics",
@@ -89,6 +91,34 @@ export const DAY12_NOTES = [
     interviewTip: "Interviewers aksar poochte hain: '42 aur \"42\" mein kya fark hai?' Jawab: ek int hai, dusra str — isliye jud nahi sakte. Aur input() hamesha string deta hai, isliye int(input(...)) likhte hain. Ye chhota sa jawab tumhe solid beginner dikhayega.",
   },
   {
+    id: "data-types-detail",
+    day: 1,
+    title: "Types of Data Types (Detail Mein)",
+    tagline: "Saare types ek jagah: int, float, complex, bool, str, list, tuple, set, dict, None",
+    minutes: 8,
+    meaning: [
+      "Samjho students, Day 1 ke Data Types topic mein humne 4 main types seekhe the — int, float, str, bool. Aaj unko detail mein samjhte hain, kyunki interview mein yehi deepen poocha jata hai: Python mein kul kitne built-in types hain aur kaunsa kab use hota hai?",
+      "Types ko 3 groups mein socho. Pehla group Numeric: int (poora number), float (decimal), complex (jaise 3+4j, j matlab imaginary part). Dusra group Sequence: str (text), list ([ ] badal sakte hain), tuple (( ) fix rehte hain). Teesra group: set (unique items), dict (key-value), bool (True/False) aur None (khaali value). Har type ka apna kaam hai — jaise har tool ka apna kaam hota hai toolbox mein.",
+      "Sabse important classification hai Mutable vs Immutable: list, set aur dict mutable hain (baad mein badal sakte hain), jabki int, float, str, tuple aur bool immutable hain (ek baar ban gaye to andar change nahi, naya banana padta hai). Ek mazedaar baat: Python mein bool asal mein int ka hi beta hai — True + 1 = 2 aata hai, aur True == 1 bhi True hota hai! Type check karne ke liye type() ya isinstance() use karo — isinstance zyada safe hai kyunki ye parent-child type dono ko pakad leta hai.",
+    ],
+    syntax: "type(value)                 # exact type\nisinstance(value, int)       # True/False check (best practice)\n\n# Categories:\n# Numeric : int, float, complex\n# Sequence: str, list, tuple, range\n# Set/Dict: set, dict   |   bool, NoneType",
+    codeExample: 'print(type(42))            # int\nprint(type(3.14))          # float\nprint(type(3 + 4j))        # complex\nprint(type(True))          # bool\nprint(type([1, 2]))        # list\nprint(type((1, 2)))        # tuple\nprint(isinstance(42, int)) # True\nprint(True + 1)            # 2  (bool asal mein int ka beta hai!)',
+    codeOutput: "<class 'int'>\n<class 'float'>\n<class 'complex'>\n<class 'bool'>\n<class 'list'>\n<class 'tuple'>\nTrue\n2",
+    realLife: "Board par aise samjhao: types matlab toolbox ke tools — screwdriver, hathauda, wrench sab alag kaam ke liye. Mutable matlab rubber band (kheench kar bada-chhota kar sakte ho), immutable matlab lakdi ka takhta (kaat to sakte ho par badal nahi sakte, naya banana padega). Har kaam ke liye sahi tool chuno!",
+    commonMistakes: [
+      "True + 1 = 2 dekh kar confuse ho jana — bool int ka subclass hai, True ki value 1 hoti hai. Interview mein yehi trap poochte hain.",
+      "\"42\" ko int samajhna — quotes hain to string hai. Type check hamesha type() ya isinstance() se karo, andaze se nahi.",
+      "List aur tuple ko same samajhna — list mutable hai (badal sakti hai), tuple immutable. Data fix hai to tuple, badalna hai to list.",
+      "None ko 0 ya khaali string samajhna — None ek alag type hai (NoneType) jiska matlab 'koi value hi nahi'.",
+    ],
+    askStudents: [
+      { q: "type(3 + 4j) kya dega aur j ka matlab kya hai?", a: "complex — kyunki 3+4j ek imaginary number hai, j matlab square root of -1. Scientific maths mein kaam aata hai." },
+      { q: "Mutable types kaunse hain, inmein list-tuple ka kya role hai?", a: "list, set aur dict mutable hain (change ho sakte hain). Tuple immutable hai isliye fix data ke liye best hai." },
+      { q: "type() aur isinstance() mein kya fark hai, kaunsa best hai?", a: "isinstance() best hai — kyunki ye parent type ko bhi accept karta hai (jaise True ko int check mein pass kar deta hai), jabki type() exact match mangta hai." },
+    ],
+    interviewTip: "Interview tip: teen cheezein ready rakho — (1) Categories: Numeric, Sequence, Set, Mapping, Boolean, None. (2) Mutable vs Immutable list yaad karo. (3) isinstance() preferred hai type() se zyada kyunki inheritance handle karta hai. Aur True + 1 = 2 wala bool-int wala fact bol do to interviewer impress hoga.",
+  },
+  {
     id: "operators",
     day: 1,
     title: "Operators",
@@ -172,6 +202,34 @@ export const DAY12_NOTES = [
       { q: "break aur continue mein kya fark hai?", a: "break loop ko wahin khatm kar deta hai. continue sirf current round skip karke agle round par le jata hai." },
     ],
     interviewTip: "Interviewers pakka poochte hain: 'for aur while kab use karein?' Jawab ready rakho — rounds pehle pata hon (range/list) to for, jab condition par rukna ho to while. Aur while mein counter update bhoolna = infinite loop — ye line interview mein gold hai.",
+  },
+  {
+    id: "nested-loops",
+    day: 1,
+    title: "Nested Loops",
+    tagline: "Loop ke andar loop — table bhi, pattern bhi, timetable bhi!",
+    minutes: 7,
+    meaning: [
+      "Samjho students, nested loop matlab loop ke andar loop. Socho: bahar wala loop dinon ka hai (Mon, Tue, Wed), andar wala loop har din ke periods ka hai — ek din ka loop khatm hone ke baad hi agla din shuru hoga. Bilkul timetable jaisa!",
+      "Kaam kaise karta hai? Bahar wala loop ek baar chalta hai to andar wala poora loop apni saari iterations khatm karke aata hai. Agar bahar 3 baar aur andar 4 baar chale, to total 3 × 4 = 12 baar kaam hoga. Isi liye nested loops patterns (star triangle, multiplication table) aur 2D data (table, grid) ke liye perfect hain.",
+      "Ek golden rule yaad rakho: break sirf INNER loop ko rokta hai, bahar wala chalta rehta hai! Agar dono rokne hain to flag variable lagao ya return use karo. Aur dono loops mein same variable (i) mat use karo — alag naam rakho (i bahar, j andar), warna gadbad pakki!",
+    ],
+    syntax: "for i in outer_items:\n    for j in inner_items:\n        # kaam: i aur j dono use honge\n        pass",
+    codeExample: '# Multiplication table: 2, 3 ki table\nfor n in [2, 3]:\n    for i in range(1, 4):\n        print(f"{n} x {i} = {n * i}")\n    print("---")',
+    codeOutput: "2 x 1 = 2\n2 x 2 = 4\n2 x 3 = 6\n---\n3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n---",
+    realLife: "Board par aise samjhao: school timetable dekho — bahar wala loop dinon ka (Mon-Fri), andar wala loop har din ke periods (1 se 6) ka. Ek din ke saare periods khatm, tabhi agla din! Hotel mein bhi aise hi hai: har floor ke saare rooms check hote hain ek-ek karke.",
+    commonMistakes: [
+      "Dono loops mein ek hi variable i use karna — andar wala i bahar wale ko gadbad kar dega. Bahar i, andar j rakho.",
+      "Ye sochna ki break dono loops rok dega — break sirf INNER loop rokta hai. Dono rokne hain to flag lagao.",
+      "Indent galat karna: andar wala for hamesha bahar wale se ek level zyada indent hota hai — dhyaan do.",
+      "Total iterations galat ginna: 3 × 4 = 12 hota hai, 7 nahi. Bahar × andar = total, ye formula yaad rakho.",
+    ],
+    askStudents: [
+      { q: "Bahar loop 3 baar aur andar loop 4 baar chale to andar wala print kitni baar hoga?", a: "12 baar (3 × 4). Bahar ka har round andar wale ko poori 4 baar chalata hai." },
+      { q: "Inner loop mein break lagaya to kya hoga — bahar wala loop rukega?", a: "Nahi! Break sirf inner loop rokta hai, bahar wala agle round mein chalta rahega. Dono rokne hain to flag ya return use karo." },
+      { q: "Star pattern (triangle) banane ke liye nested loop kaise lagega?", a: "Bahar wala loop rows ke liye (range), andar wala loop har row mein kitne stars chahiye uske liye — range(1, i+1) jaisi range se badhta hua triangle banta hai." },
+    ],
+    interviewTip: "Interview tip: nested loop pattern printing aur table generation mein sabse zyada poocha jata hai. Teen cheezein ready rakho — (1) total iterations = outer × inner, (2) break sirf inner loop rokta hai, (3) time complexity O(n × m). Agar dono loops rokne hon to flag-variable wala tareeka bol do, interviewer ko maturity dikhegi.",
   },
   {
     id: "lists",
@@ -343,3 +401,5 @@ export const DAY12_NOTES = [
     interviewTip: "Interviewers aksar ek chhota loop dete hain aur kehte hain 'isko comprehension mein badlo'. Pattern yaad rakho: [expression for item in list if condition]. Aur saath mein ye bhi bolo ki zyada complex logic mein plain loop zyada readable hota hai — ye maturity dikhata hai.",
   },
 ];
+
+export const DAY12_NOTES = [DAY12_BASE[0], COMMENTS_NOTE, ...DAY12_BASE.slice(1)];

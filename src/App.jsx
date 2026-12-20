@@ -22,12 +22,13 @@ ICONS.strings = Type;
 
 const SECTIONS = [
   { id: "matlab", num: "01", label: "Samjho", title: "Topic Ka Matlab" },
-  { id: "syntax", num: "02", label: "Structure", title: "Syntax" },
-  { id: "code-example", num: "03", label: "Code Chalao", title: "Code Example + Output" },
-  { id: "real-life", num: "04", label: "Board Par Samjhao", title: "Real-Life Example" },
-  { id: "common-mistakes", num: "05", label: "Galtiyon Se Bacho", title: "Common Mistakes" },
-  { id: "sawal-jawab", num: "06", label: "Students Se Poochho", title: "3 Sawal — Jawab Ke Saath" },
-  { id: "interview-tip", num: "07", label: "Interview", title: "Interview Tip" },
+  { id: "small-concepts", num: "02", label: "Chhote Tukde", title: "Small Concepts" },
+  { id: "syntax", num: "03", label: "Structure", title: "Syntax" },
+  { id: "code-example", num: "04", label: "Code Chalao", title: "Code Example + Output" },
+  { id: "real-life", num: "05", label: "Board Par Samjhao", title: "Real-Life Example" },
+  { id: "common-mistakes", num: "06", label: "Galtiyon Se Bacho", title: "Common Mistakes" },
+  { id: "sawal-jawab", num: "07", label: "Students Se Poochho", title: "3 Sawal — Jawab Ke Saath" },
+  { id: "interview-tip", num: "08", label: "Interview", title: "Interview Tip" },
 ];
 
 function AuroraBackground() {
@@ -140,13 +141,31 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
           </div>
         </section>
 
+        {(note.concepts || []).length > 0 && (
+          <section id="small-concepts" className="mt-10 scroll-mt-28">
+            <SectionHeading num="02" label="Chhote Tukde" title="Small Concepts" />
+            <p className="mt-2 text-[0.9em] text-purple-200/70">Topic ko chhote-chhote hisson mein samjho — ek concept, ek saans!</p>
+            <div className="mt-3.5 grid gap-3 sm:grid-cols-2">
+              {(note.concepts || []).map((c, i) => (
+                <div key={i} className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-fuchsia-300/50 hover:shadow-lg hover:shadow-fuchsia-500/20">
+                  <p className="flex items-center gap-2 font-bold text-white">
+                    <span className="font-mono shrink-0 rounded-lg bg-fuchsia-500/25 px-2 py-0.5 text-[11px] font-black text-fuchsia-100 ring-1 ring-fuchsia-300/40">{String(i + 1).padStart(2, "0")}</span>
+                    <span style={{ fontSize: "0.95em" }}>{c.t}</span>
+                  </p>
+                  <p className="mt-2 whitespace-pre-line leading-[1.8] text-purple-100/85" style={{ fontSize: "0.92em" }}>{c.b}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         <section id="syntax" className="mt-11 scroll-mt-28">
-          <SectionHeading num="02" label="Structure" title="Syntax" />
+          <SectionHeading num="03" label="Structure" title="Syntax" />
           <pre className="mt-3.5 overflow-x-auto rounded-2xl border border-fuchsia-400/30 border-l-4 border-l-fuchsia-400 bg-fuchsia-500/10 p-4 font-mono text-[0.92em] leading-relaxed text-fuchsia-50 shadow-[0_0_35px_-12px_rgba(217,70,239,0.5)]">{note.syntax}</pre>
         </section>
 
         <section id="code-example" className="mt-11 scroll-mt-28">
-          <SectionHeading num="03" label="Code Chalao" title="Code Example + Output" />
+          <SectionHeading num="04" label="Code Chalao" title="Code Example + Output" />
           <div className="mt-3.5 overflow-hidden rounded-2xl shadow-[0_0_50px_-12px_rgba(217,70,239,0.55)] ring-1 ring-fuchsia-400/30">
             <div className="flex items-center gap-2 bg-[#1d0b38] px-4 py-3 print:hidden">
               <span className="h-3 w-3 rounded-full bg-rose-400" />
@@ -168,7 +187,7 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
         </section>
 
         <section id="real-life" className="mt-11 scroll-mt-28">
-          <SectionHeading num="04" label="Board Par Samjhao" title="Real-Life Example" />
+          <SectionHeading num="05" label="Board Par Samjhao" title="Real-Life Example" />
           <div className="relative mt-3.5 overflow-hidden rounded-3xl bg-gradient-to-br from-purple-600/25 to-fuchsia-600/20 p-5 ring-1 ring-fuchsia-400/35 sm:p-6">
             <Lightbulb className="absolute -right-4 -top-4 h-24 w-24 text-fuchsia-400/15" aria-hidden="true" />
             <p className="relative leading-[1.85] text-purple-50" style={{ fontSize: "1em" }}>{note.realLife}</p>
@@ -176,7 +195,7 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
         </section>
 
         <section id="common-mistakes" className="mt-11 scroll-mt-28">
-          <SectionHeading num="05" label="Galtiyon Se Bacho" title="Common Mistakes" />
+          <SectionHeading num="06" label="Galtiyon Se Bacho" title="Common Mistakes" />
           <div className="mt-3.5 rounded-2xl border border-rose-400/30 border-l-4 border-l-rose-400 bg-rose-500/10 p-4 sm:p-5">
             <ul className="space-y-3">
               {(note.commonMistakes || []).map((m, i) => (
@@ -189,7 +208,7 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
         </section>
 
         <section id="sawal-jawab" className="mt-11 scroll-mt-28">
-          <SectionHeading num="06" label="Students Se Poochho" title="3 Sawal — Jawab Ke Saath" />
+          <SectionHeading num="07" label="Students Se Poochho" title="3 Sawal — Jawab Ke Saath" />
           <p className="mt-2 text-[0.9em] text-purple-200/70">Live class mein pehle sawal poochho, students sochenge — phir <b className="text-fuchsia-300">Jawab dikhao</b> dabao.</p>
           <div className="mt-3.5 space-y-3">
             {(note.askStudents || []).map((qa, i) => {
@@ -228,7 +247,7 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
               <h2 className="font-display relative flex items-center gap-2.5 text-xl font-bold">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 ring-1 ring-white/30 backdrop-blur"><Sparkles className="h-5 w-5 text-amber-300" /></span>
                 Interview Tip
-                <span className="font-mono rounded-lg bg-white/15 px-2 py-1 text-[11px] font-bold ring-1 ring-white/25">07</span>
+                <span className="font-mono rounded-lg bg-white/15 px-2 py-1 text-[11px] font-bold ring-1 ring-white/25">08</span>
               </h2>
               <p className="relative mt-2.5 leading-[1.85] text-fuchsia-50" style={{ fontSize: "1em" }}>{note.interviewTip}</p>
             </div>
@@ -394,7 +413,7 @@ function TeacherApp() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-clip">
+    <div className="relative min-h-screen overflow-x-clip pb-10 sm:pb-0">
       <AuroraBackground />
 
       {/* Header */}
@@ -416,11 +435,11 @@ function TeacherApp() {
           </button>
 
           <div className="mx-auto hidden w-full max-w-md flex-1 md:block">
-            {searchInput(searchDesktopRef, "w-full rounded-full border border-white/20 bg-white/10 py-2.5 pl-10 pr-10 text-sm font-medium text-white shadow-inner outline-none backdrop-blur transition placeholder:text-purple-300/60 focus:border-fuchsia-300/60 focus:bg-white/15 focus:ring-4 focus:ring-fuchsia-400/25")}
+            {searchInput(searchDesktopRef, "w-full rounded-full border border-white/20 bg-white/10 py-2.5 pl-10 pr-10 text-base sm:text-sm font-medium text-white shadow-inner outline-none backdrop-blur transition placeholder:text-purple-300/60 focus:border-fuchsia-300/60 focus:bg-white/15 focus:ring-4 focus:ring-fuchsia-400/25")}
           </div>
 
           <div className="ml-auto flex items-center gap-2 md:ml-0">
-            <div className="hidden items-center gap-1 rounded-full border border-white/20 bg-white/10 p-1 backdrop-blur sm:flex" role="group" aria-label="Text size">
+            <div className="flex items-center gap-1 rounded-full border border-white/20 bg-white/10 p-1 backdrop-blur" role="group" aria-label="Text size">
               {["A−", "A", "A+"].map((label, i) => (
                 <button
                   key={label}
@@ -440,7 +459,7 @@ function TeacherApp() {
 
       {/* Mobile search */}
       <div className="mx-auto max-w-[1240px] px-4 pt-4 sm:px-6 md:hidden print:hidden">
-        {searchInput(searchMobileRef, "glass-card w-full rounded-full py-2.5 pl-10 pr-3 text-sm font-medium text-white outline-none placeholder:text-purple-300/60 focus:ring-4 focus:ring-fuchsia-400/25")}
+        {searchInput(searchMobileRef, "glass-card w-full rounded-full py-2.5 pl-10 pr-3 text-base font-medium text-white outline-none placeholder:text-purple-300/60 focus:ring-4 focus:ring-fuchsia-400/25")}
       </div>
 
       <main className="mx-auto w-full max-w-[1240px] px-4 py-6 sm:px-6 sm:py-8">
@@ -571,7 +590,7 @@ function TeacherApp() {
                     <button
                       key={n.id}
                       onClick={() => openNote(n.id)}
-                      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-bold transition-all duration-300 ${
+                      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full min-h-11 px-4 py-2.5 text-sm font-bold transition-all duration-300 ${
                         active ? "bg-gradient-to-r from-purple-600 via-fuchsia-500 to-pink-500 text-white shadow-lg shadow-fuchsia-500/35" : "glass-card text-purple-100 hover:text-white"
                       }`}
                     >

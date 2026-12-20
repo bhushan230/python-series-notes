@@ -161,7 +161,7 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
 
         <section id="syntax" className="mt-11 scroll-mt-28">
           <SectionHeading num="03" label="Structure" title="Syntax" />
-          <pre className="mt-3.5 overflow-x-auto rounded-2xl border border-fuchsia-400/30 border-l-4 border-l-fuchsia-400 bg-fuchsia-500/10 p-4 font-mono text-[0.92em] leading-relaxed text-fuchsia-50 shadow-[0_0_35px_-12px_rgba(217,70,239,0.5)]">{note.syntax}</pre>
+          <pre className="mt-3.5 overflow-x-auto rounded-2xl border border-fuchsia-400/30 border-l-4 border-l-fuchsia-400 bg-fuchsia-500/10 p-4 font-mono text-[0.85em] leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere] text-fuchsia-50 sm:text-[0.92em] shadow-[0_0_35px_-12px_rgba(217,70,239,0.5)]">{note.syntax}</pre>
         </section>
 
         <section id="code-example" className="mt-11 scroll-mt-28">
@@ -176,7 +176,7 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
                 {copied ? <><Check className="h-3.5 w-3.5" /> Copied!</> : <><Copy className="h-3.5 w-3.5" /> Copy code</>}
               </button>
             </div>
-            <pre className="overflow-x-auto bg-[#140826] p-4 font-mono text-[0.92em] leading-relaxed text-fuchsia-50">{note.codeExample}</pre>
+            <pre className="overflow-x-auto bg-[#140826] p-4 font-mono text-[0.85em] leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere] text-fuchsia-50 sm:text-[0.92em]">{note.codeExample}</pre>
             {note.codeOutput && (
               <div className="border-t border-white/10 bg-black/50 px-4 py-3.5">
                 <p className="text-[11px] font-black uppercase tracking-widest text-emerald-300/80">Output</p>

@@ -217,7 +217,7 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
                 <div key={i} className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur transition hover:border-fuchsia-400/40 sm:p-5">
                   <div className="flex items-start gap-3">
                     <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-purple-600 to-fuchsia-500 text-sm font-black text-white shadow-md shadow-fuchsia-500/40">Q{i + 1}</span>
-                    <p className="min-w-0 flex-1 font-bold leading-relaxed text-white" style={{ fontSize: "1em" }}>{qa.q}</p>
+                    <p className="min-w-0 flex-1 font-bold leading-relaxed text-white [overflow-wrap:anywhere]" style={{ fontSize: "1em" }}>{qa.q}</p>
                     <button
                       onClick={() => toggleAnswer(i)}
                       className={`inline-flex shrink-0 items-center gap-1 rounded-full px-3.5 py-2 text-sm font-bold transition print:hidden ${
@@ -434,7 +434,7 @@ function TeacherApp() {
             </span>
           </button>
 
-          <div className="mx-auto hidden w-full max-w-md flex-1 md:block">
+          <div className="mx-auto hidden w-full min-w-0 max-w-md flex-1 md:block">
             {searchInput(searchDesktopRef, "w-full rounded-full border border-white/20 bg-white/10 py-2.5 pl-10 pr-10 text-base sm:text-sm font-medium text-white shadow-inner outline-none backdrop-blur transition placeholder:text-purple-300/60 focus:border-fuchsia-300/60 focus:bg-white/15 focus:ring-4 focus:ring-fuchsia-400/25")}
           </div>
 

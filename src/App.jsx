@@ -29,6 +29,7 @@ const SECTIONS = [
   { id: "common-mistakes", num: "06", label: "Galtiyon Se Bacho", title: "Common Mistakes" },
   { id: "sawal-jawab", num: "07", label: "Students Se Poochho", title: "3 Sawal — Jawab Ke Saath" },
   { id: "interview-tip", num: "08", label: "Interview", title: "Interview Tip" },
+  { id: "teacher-script", num: "09", label: "Live Mein Bolo", title: "Teacher Script" },
 ];
 
 function AuroraBackground() {
@@ -61,6 +62,7 @@ function SectionHeading({ num, label, title }) {
 
 function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
   const [copied, setCopied] = useState(false);
+  const [copiedScript, setCopiedScript] = useState(false);
   const [openAnswers, setOpenAnswers] = useState(new Set());
   const [tocActive, setTocActive] = useState("matlab");
   const NoteIcon = ICONS[note.id] || BookOpen;
@@ -72,6 +74,7 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
 
   useEffect(() => {
     setCopied(false);
+    setCopiedScript(false);
     setOpenAnswers(new Set());
     setTocActive("matlab");
   }, [note.id]);
@@ -87,6 +90,17 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
     });
     return () => observer.disconnect();
   }, [note.id]);
+
+  async function copyScript() {
+    try {
+      const text = `${note.title} — Teacher Script (Live Class)\n\n` + (note.script || []).map((s, i) => `STEP ${i + 1}: ${s.label}\n${s.text}`).join("\n\n");
+      await navigator.clipboard.writeText(text);
+      setCopiedScript(true);
+      setTimeout(() => setCopiedScript(false), 2000);
+    } catch {
+      setCopiedScript(false);
+    }
+  }
 
   async function copyCode() {
     try {
@@ -250,6 +264,33 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
                 <span className="font-mono rounded-lg bg-white/15 px-2 py-1 text-[11px] font-bold ring-1 ring-white/25">08</span>
               </h2>
               <p className="relative mt-2.5 leading-[1.85] text-fuchsia-50" style={{ fontSize: "1em" }}>{note.interviewTip}</p>
+            </div>
+          </section>
+        )}
+
+        {(note.script || []).length > 0 && (
+          <section id="teacher-script" className="mt-11 scroll-mt-28">
+            <SectionHeading
+              num="09"
+              label="Live Mein Bolo"
+              title="Teacher Script"
+              right={
+                <button onClick={copyScript} className="btn-ai ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-500 px-3.5 py-2 text-xs font-bold text-white transition hover:brightness-110 print:hidden">
+                  {copiedScript ? <><Check className="h-3.5 w-3.5" /> Script copied!</> : <><Copy className="h-3.5 w-3.5" /> Copy full script</>}
+                </button>
+              }
+            />
+            <p className="mt-2 text-[0.9em] text-purple-200/70">Ye tumhara bolne wala script hai — step by step live class mein bolo, code chalao, sawal poochho. Upar <b className="text-fuchsia-300">Copy full script</b> dabao aur apne notes mein paste kar lo.</p>
+            <div className="mt-3.5 space-y-3">
+              {(note.script || []).map((s, i) => (
+                <div key={i} className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur transition duration-300 hover:border-fuchsia-300/50 hover:shadow-lg hover:shadow-fuchsia-500/15 sm:p-5">
+                  <p className="flex items-center gap-2 font-bold text-white">
+                    <span className="font-mono shrink-0 rounded-lg bg-fuchsia-500/25 px-2 py-0.5 text-[11px] font-black text-fuchsia-100 ring-1 ring-fuchsia-300/40">{String(i + 1).padStart(2, "0")}</span>
+                    <span style={{ fontSize: "0.95em" }}>{s.label}</span>
+                  </p>
+                  <p className="mt-2 whitespace-pre-line leading-[1.85] text-purple-100/90" style={{ fontSize: "0.95em" }}>{s.text}</p>
+                </div>
+              ))}
             </div>
           </section>
         )}

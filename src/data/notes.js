@@ -1,6 +1,7 @@
 import { DAY12_NOTES } from "./day12.js";
 import { DAY37_NOTES } from "./day37.js";
 import { CONCEPTS } from "./concepts.js";
+import { PROBLEMS } from "./problems.js";
 
 function buildTeacherScript(n) {
   const steps = [
@@ -40,7 +41,7 @@ function buildTeacherScript(n) {
 
 export const NOTES = [...DAY12_NOTES, ...DAY37_NOTES]
   .sort((a, b) => a.day - b.day)
-  .map((n) => { const merged = { ...n, concepts: n.concepts || CONCEPTS[n.id] || [] }; return { ...merged, script: merged.script || buildTeacherScript(merged) }; });
+  .map((n) => { const merged = { ...n, concepts: n.concepts || CONCEPTS[n.id] || [], problems: n.problems || PROBLEMS[n.id] || null }; return { ...merged, script: merged.script || buildTeacherScript(merged) }; });
 
 export const DAY_META = [
   { day: 1, title: "Python Basics", desc: "Installation, variables, data types, operators, conditions, loops, lists & dictionaries" },

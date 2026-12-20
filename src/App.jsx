@@ -28,8 +28,9 @@ const SECTIONS = [
   { id: "real-life", num: "05", label: "Board Par Samjhao", title: "Real-Life Example" },
   { id: "common-mistakes", num: "06", label: "Galtiyon Se Bacho", title: "Common Mistakes" },
   { id: "sawal-jawab", num: "07", label: "Students Se Poochho", title: "3 Sawal — Jawab Ke Saath" },
-  { id: "interview-tip", num: "08", label: "Interview", title: "Interview Tip" },
-  { id: "teacher-script", num: "09", label: "Live Mein Bolo", title: "Teacher Script" },
+  { id: "problems", num: "08", label: "Solve Karo", title: "Problems" },
+  { id: "interview-tip", num: "09", label: "Interview", title: "Interview Tip" },
+  { id: "teacher-script", num: "10", label: "Live Mein Bolo", title: "Teacher Script" },
 ];
 
 function AuroraBackground() {
@@ -63,6 +64,9 @@ function SectionHeading({ num, label, title }) {
 function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
   const [copied, setCopied] = useState(false);
   const [copiedScript, setCopiedScript] = useState(false);
+  const [copiedSolved, setCopiedSolved] = useState(false);
+  const [openHints, setOpenHints] = useState(new Set());
+  const [openSols, setOpenSols] = useState(new Set());
   const [openAnswers, setOpenAnswers] = useState(new Set());
   const [tocActive, setTocActive] = useState("matlab");
   const NoteIcon = ICONS[note.id] || BookOpen;
@@ -75,6 +79,9 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
   useEffect(() => {
     setCopied(false);
     setCopiedScript(false);
+    setCopiedSolved(false);
+    setOpenHints(new Set());
+    setOpenSols(new Set());
     setOpenAnswers(new Set());
     setTocActive("matlab");
   }, [note.id]);
@@ -100,6 +107,25 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
     } catch {
       setCopiedScript(false);
     }
+  }
+
+  async function copySolved() {
+    try {
+      await navigator.clipboard.writeText(note.problems?.solved?.code || "");
+      setCopiedSolved(true);
+      setTimeout(() => setCopiedSolved(false), 1800);
+    } catch {
+      setCopiedSolved(false);
+    }
+  }
+
+  function toggleSet(setter, key) {
+    setter((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
   }
 
   async function copyCode() {
@@ -252,6 +278,84 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
           </div>
         </section>
 
+        {note.problems && (
+          <section id="problems" className="mt-11 scroll-mt-28">
+            <SectionHeading num="08" label="Solve Karo" title="Problems — 1 Solved + 2 Tumhare Liye" />
+
+            <div className="ai-card mt-3.5 rounded-3xl p-5 sm:p-6">
+              <span className="rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-500 px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-white shadow-md shadow-fuchsia-500/40">Solved Example · Teacher Demo</span>
+              <h3 className="font-display mt-3 text-xl font-bold text-white">{note.problems.solved.title}</h3>
+              <p className="mt-1 leading-relaxed text-purple-100/90" style={{ fontSize: "0.98em" }}>{note.problems.solved.problem}</p>
+              <ol className="mt-3 space-y-1.5">
+                {(note.problems.solved.steps || []).map((s, i) => (
+                  <li key={i} className="flex items-start gap-2.5 text-purple-50/90" style={{ fontSize: "0.95em" }}>
+                    <span className="font-mono mt-0.5 shrink-0 rounded-lg bg-fuchsia-500/25 px-2 py-0.5 text-[11px] font-black text-fuchsia-100 ring-1 ring-fuchsia-300/40">{i + 1}</span>
+                    <span className="leading-relaxed">{s}</span>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-4 overflow-hidden rounded-2xl ring-1 ring-fuchsia-400/25">
+                <div className="flex items-center gap-2 bg-[#1d0b38] px-4 py-2.5 print:hidden">
+                  <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                  <span className="ml-2 font-mono text-xs font-semibold text-purple-200/80">solved.py</span>
+                  <button onClick={copySolved} className="btn-ai ml-auto inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-500 px-3 py-1.5 text-xs font-bold text-white transition hover:brightness-110">
+                    {copiedSolved ? <><Check className="h-3.5 w-3.5" /> Copied!</> : <><Copy className="h-3.5 w-3.5" /> Copy code</>}
+                  </button>
+                </div>
+                <pre className="overflow-x-auto bg-[#140826] p-4 font-mono text-[0.85em] leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere] text-fuchsia-50 sm:text-[0.92em]">{note.problems.solved.code}</pre>
+                {note.problems.solved.output && (
+                  <div className="border-t border-white/10 bg-black/50 px-4 py-3">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-emerald-300/80">Output</p>
+                    <pre className="mt-1 whitespace-pre-wrap font-mono text-[0.92em] leading-relaxed text-emerald-300">{note.problems.solved.output}</pre>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-4 space-y-3">
+              {(note.problems.practice || []).map((pr, i) => {
+                const hintOpen = openHints.has(i);
+                const solOpen = openSols.has(i);
+                return (
+                  <div key={i} className="rounded-3xl border border-white/15 bg-white/[0.06] p-5 backdrop-blur transition hover:border-fuchsia-300/50 sm:p-6">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-full bg-amber-400 px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-purple-950">Student Problem {i + 1}</span>
+                      <h3 className="font-display text-lg font-bold text-white">{pr.title}</h3>
+                    </div>
+                    <p className="mt-2 leading-relaxed text-purple-50/90" style={{ fontSize: "0.98em" }}>{pr.problem}</p>
+                    <div className="mt-3 flex flex-wrap gap-2 print:hidden">
+                      <button onClick={() => toggleSet(setOpenHints, i)} className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-bold transition ${hintOpen ? "bg-white/10 text-purple-100 ring-1 ring-white/25" : "bg-amber-400/20 text-amber-200 ring-1 ring-amber-300/40 hover:bg-amber-400/30"}`}>
+                        <Lightbulb className="h-4 w-4" /> {hintOpen ? "Hint chhupao" : "Hint dikhao"}
+                      </button>
+                      <button onClick={() => toggleSet(setOpenSols, i)} className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-bold transition ${solOpen ? "bg-white/10 text-purple-100 ring-1 ring-white/25" : "btn-ai bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white hover:brightness-110"}`}>
+                        <Eye className="h-4 w-4" /> {solOpen ? "Solution chhupao" : "Solution dekho"}
+                      </button>
+                    </div>
+                    {hintOpen && (
+                      <p className="animate-fade-up mt-3 rounded-xl bg-amber-400/10 p-3.5 leading-relaxed text-amber-100 ring-1 ring-amber-300/30" style={{ fontSize: "0.95em" }}>
+                        <b>Hint:</b> {pr.hint}
+                      </p>
+                    )}
+                    {solOpen && (
+                      <div className="animate-fade-up mt-3">
+                        <pre className="overflow-x-auto rounded-2xl bg-[#140826] p-4 font-mono text-[0.85em] leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere] text-fuchsia-50 ring-1 ring-fuchsia-400/25 sm:text-[0.92em]">{pr.solutionCode}</pre>
+                        {pr.solutionOutput && (
+                          <div className="mt-2 rounded-2xl bg-emerald-400/10 p-3.5 ring-1 ring-emerald-300/30">
+                            <p className="text-[10px] font-black uppercase tracking-widest text-emerald-300/80">Output</p>
+                            <pre className="mt-1 whitespace-pre-wrap font-mono text-[0.92em] leading-relaxed text-emerald-300">{pr.solutionOutput}</pre>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
         {note.interviewTip && (
           <section id="interview-tip" className="mt-11 scroll-mt-28">
             <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-purple-800 via-fuchsia-700 to-pink-600 p-5 text-white shadow-lg shadow-fuchsia-500/30 sm:p-6">
@@ -261,7 +365,7 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
               <h2 className="font-display relative flex items-center gap-2.5 text-xl font-bold">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 ring-1 ring-white/30 backdrop-blur"><Sparkles className="h-5 w-5 text-amber-300" /></span>
                 Interview Tip
-                <span className="font-mono rounded-lg bg-white/15 px-2 py-1 text-[11px] font-bold ring-1 ring-white/25">08</span>
+                <span className="font-mono rounded-lg bg-white/15 px-2 py-1 text-[11px] font-bold ring-1 ring-white/25">09</span>
               </h2>
               <p className="relative mt-2.5 leading-[1.85] text-fuchsia-50" style={{ fontSize: "1em" }}>{note.interviewTip}</p>
             </div>
@@ -271,7 +375,7 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
         {(note.script || []).length > 0 && (
           <section id="teacher-script" className="mt-11 scroll-mt-28">
             <SectionHeading
-              num="09"
+              num="10"
               label="Live Mein Bolo"
               title="Teacher Script"
               right={

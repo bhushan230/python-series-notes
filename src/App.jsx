@@ -202,6 +202,21 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
         <section id="syntax" className="mt-11 scroll-mt-28">
           <SectionHeading num="03" label="Structure" title="Syntax" />
           <pre className="mt-3.5 overflow-x-auto rounded-2xl border border-fuchsia-400/30 border-l-4 border-l-fuchsia-400 bg-fuchsia-500/10 p-4 font-mono text-[0.85em] leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere] text-fuchsia-50 sm:text-[0.92em] shadow-[0_0_35px_-12px_rgba(217,70,239,0.5)]">{note.syntax}</pre>
+          {(note.methodsDetail || []).length > 0 && (
+            <div className="mt-4">
+              <p className="text-[0.85em] font-black uppercase tracking-widest text-fuchsia-300">Methods & Tarike — Detail Mein</p>
+              <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
+                {(note.methodsDetail || []).map((m, i) => (
+                  <div key={i} className="rounded-2xl border border-white/15 bg-white/[0.06] p-3.5 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-fuchsia-300/50 hover:shadow-lg hover:shadow-fuchsia-500/15">
+                    <p className="font-mono font-bold text-fuchsia-200" style={{ fontSize: "0.95em" }}>{m.name}</p>
+                    <p className="mt-1 whitespace-pre-wrap font-mono text-purple-100/85 [overflow-wrap:anywhere]" style={{ fontSize: "0.85em" }}>{m.syntax}</p>
+                    <p className="mt-1.5 leading-relaxed text-purple-100/75" style={{ fontSize: "0.9em" }}>{m.use}</p>
+                    {m.ex && <p className="mt-2 whitespace-pre-wrap rounded-lg bg-black/40 px-2.5 py-1.5 font-mono text-emerald-200 [overflow-wrap:anywhere]" style={{ fontSize: "0.82em" }}>Eg: {m.ex}</p>}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         <section id="code-example" className="mt-11 scroll-mt-28">

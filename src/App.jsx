@@ -163,6 +163,11 @@ function DayArticle({ note, noteIndex, allNotes, setActiveId, textScale }) {
               {note.title}
             </h1>
             <p className="mt-2 text-[0.95em] font-semibold text-fuchsia-300 sm:ml-[64px]">{note.tagline}</p>
+              {note.docsUrl && (
+                <a href={note.docsUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-fuchsia-200 ring-1 ring-white/25 backdrop-blur transition hover:bg-white/20 sm:ml-[64px] print:hidden">
+                  Official Python Docs par padho ↗
+                </a>
+              )}
           </div>
           <div className="flex items-center gap-2 print:hidden">
             <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-purple-100 ring-1 ring-white/20"><Clock3 className="h-3.5 w-3.5" /> ~{note.minutes} min</span>

@@ -1,5 +1,6 @@
 import { DAY12_NOTES } from "./day12.js";
 import { DAY37_NOTES } from "./day37.js";
+import { DOCS_NOTES } from "./docsChapter5.js";
 import { CONCEPTS } from "./concepts.js";
 import { methodsFor } from "./methods.js";
 import { PROBLEMS } from "./problems.js";
@@ -40,10 +41,15 @@ function buildTeacherScript(n) {
   return steps;
 }
 
-export const NOTES = [...DAY12_NOTES, ...DAY37_NOTES]
-  .sort((a, b) => a.day - b.day)
-  .map((n) => { const merged = { ...n, concepts: n.concepts || CONCEPTS[n.id] || [], problems: n.problems || PROBLEMS[n.id] || null, methodsDetail: n.methodsDetail || methodsFor(n.id) }; return { ...merged, script: merged.script || buildTeacherScript(merged) }; });
-
+const _dayCounter = {};
+const _withPos = [...DAY12_NOTES, ...DAY37_NOTES, ...DOCS_NOTES].map((n) => {
+  const pos = _dayCounter[n.day] ?? 0;
+  _dayCounter[n.day] = pos + 1;
+  return { ...n, _pos: pos };
+});
+export const NOTES = _withPos
+  .sort((a, b) => (a.day - b.day) || ((a.order ?? a._pos) - (b.order ?? b._pos)))
+  .map((n) => { const merged = { ...n, concepts: n.concepts || CONCEPTS[n.id] || [], problems: n.problems || PROBLEMS[n.id] || null, methodsDetail: (n.methodsDetail || methodsFor(n.id)).map((m) => (Array.isArray(m) ? { name: m[0], syntax: m[1], use: m[2], ex: m[3] || "" } : m)) }; return { ...merged, script: merged.script || buildTeacherScript(merged) }; });
 export const DAY_META = [
   { day: 1, title: "Python Basics", desc: "Installation, variables, data types, operators, conditions, loops, lists & dictionaries" },
   { day: 2, title: "Strings, Tuples, Sets & Comprehension", desc: "Text handling, fixed tuples, unique sets and one-line list building" },

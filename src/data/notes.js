@@ -1,6 +1,7 @@
 import { DAY12_NOTES } from "./day12.js";
 import { DAY37_NOTES } from "./day37.js";
 import { DOCS_NOTES } from "./docsChapter5.js";
+import { GFG_NOTES } from "./gfgNotes.js";
 import { CONCEPTS } from "./concepts.js";
 import { methodsFor } from "./methods.js";
 import { PROBLEMS } from "./problems.js";
@@ -42,7 +43,7 @@ function buildTeacherScript(n) {
 }
 
 const _dayCounter = {};
-const _withPos = [...DAY12_NOTES, ...DAY37_NOTES, ...DOCS_NOTES].map((n) => {
+const _withPos = [...DAY12_NOTES, ...DAY37_NOTES, ...DOCS_NOTES, ...GFG_NOTES].map((n) => {
   const pos = _dayCounter[n.day] ?? 0;
   _dayCounter[n.day] = pos + 1;
   return { ...n, _pos: pos };
@@ -51,12 +52,12 @@ export const NOTES = _withPos
   .sort((a, b) => (a.day - b.day) || ((a.order ?? a._pos) - (b.order ?? b._pos)))
   .map((n) => { const merged = { ...n, concepts: n.concepts || CONCEPTS[n.id] || [], problems: n.problems || PROBLEMS[n.id] || null, methodsDetail: (n.methodsDetail || methodsFor(n.id)).map((m) => (Array.isArray(m) ? { name: m[0], syntax: m[1], use: m[2], ex: m[3] || "" } : m)) }; return { ...merged, script: merged.script || buildTeacherScript(merged) }; });
 export const DAY_META = [
-  { day: 1, title: "Python Basics", desc: "Installation, variables, data types, operators, conditions, loops, lists & dictionaries" },
+  { day: 1, title: "Python Basics", desc: "Installation, keywords, variables, data types & casting, operators & bitwise, conditions, ternary & match, loops, lists, dictionaries" },
   { day: 2, title: "Strings, Tuples, Sets & Comprehension", desc: "Text handling, fixed tuples, unique sets and one-line list building" },
-  { day: 3, title: "Functions & Modules", desc: "def functions, lambda, map/filter and imports" },
-  { day: 4, title: "File Handling & Error Handling", desc: "Read/write files and handle errors with try-except" },
+  { day: 3, title: "Functions & Modules", desc: "Functions, recursion, lambda, map/filter, generators, decorators & modules" },
+  { day: 4, title: "File Handling & Error Handling", desc: "Read/write files, handle errors with try-except & regex patterns" },
   { day: 5, title: "OOP — Class, Object, Inheritance", desc: "Blueprint classes, objects and inheritance" },
-  { day: 6, title: "Advanced OOP + Libraries", desc: "OOP advanced concepts, NumPy and Pandas introduction" },
+  { day: 6, title: "Advanced OOP + Libraries", desc: "Advanced OOP concepts, NumPy, Pandas & Matplotlib basics" },
   { day: 7, title: "Revision + Quiz + Mini Project", desc: "Mixed revision quiz and build your marks-manager mini project" },
 ];
 
